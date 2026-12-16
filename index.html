@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#496b4c">
+<title>nayau's rekap</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--forest:#365b40;--leaf:#6e9668;--sage:#dce8d6;--cream:#f7f5e9;--ink:#263b2c;--muted:#758273;--line:#e5e9dc;--white:#fffef9;--gold:#d9b96e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:linear-gradient(180deg,#e8efdf 0,#f7f5e9 330px);min-height:100vh}
+header{position:relative;overflow:hidden;padding:34px 5vw 28px;background:linear-gradient(115deg,#31563b,#66875a 68%,#a4b88a);color:#fff}
+header:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #ffffff30;border-radius:50%;right:-80px;top:-180px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 55px #ffffff0c}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:1}
+.brand{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#e5edda}
+h1{font:700 clamp(34px,6vw,58px) 'Playfair Display',serif;margin:13px 0 5px;position:relative;z-index:1}
+.subtitle{color:#e4ecd9;margin:0;position:relative;z-index:1;font-size:14px}
+.windmill{position:absolute;right:9%;bottom:0;width:112px;height:150px;opacity:.9}
+.windmill .tower{position:absolute;bottom:0;left:48px;width:18px;height:88px;background:#f6f0d9;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.windmill .hub{position:absolute;left:52px;top:40px;width:10px;height:10px;border-radius:50%;background:#fff5d7;z-index:2}
+.blades{position:absolute;left:56px;top:45px;width:0;height:0;animation:spin 18s linear infinite;transform-origin:0 0}
+.blades i{position:absolute;left:-4px;top:-4px;width:8px;height:54px;background:#fff5d7;border-radius:100% 100% 4px 4px;transform-origin:4px 4px}
+.blades i:nth-child(2){transform:rotate(120deg)}.blades i:nth-child(3){transform:rotate(240deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{width:min(1180px,92%);margin:26px auto 60px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 22px #314d3210}
+.stat .label{font-size:12px;color:var(--muted);letter-spacing:.4px}.stat strong{display:block;font:700 34px 'Playfair Display',serif;margin-top:6px;color:var(--forest)}
+.stat small{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+button,.file-label{border:0;border-radius:12px;padding:11px 16px;font:600 13px 'DM Sans';cursor:pointer;transition:.2s}
+button:hover,.file-label:hover{transform:translateY(-1px);filter:brightness(.97)}
+.primary{background:var(--forest);color:white}.soft{background:var(--sage);color:var(--forest)}.danger{background:#f8e4df;color:#9d4436}.tiny{padding:7px 10px;font-size:11px}
+.searchwrap{display:flex;gap:9px;flex:1;max-width:600px}
+input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fffefb;color:var(--ink);font:13px 'DM Sans';outline:none}
+input:focus,select:focus{border-color:#87a77d;box-shadow:0 0 0 3px #87a77d22}
+.searchwrap input{min-width:150px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 22px #314d320b;margin-bottom:18px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+h2{font:700 22px 'Playfair Display',serif;margin:0;color:var(--forest)}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{background:#f0f2e9;color:#62705e}.filter.active{background:var(--forest);color:#fff}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}th{text-align:left;color:var(--muted);font-weight:600;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:13px 10px;border-bottom:1px solid #edf0e7;vertical-align:middle}tr:last-child td{border-bottom:0}.buyer{font-weight:700}.sub{display:block;color:var(--muted);font-size:11px;margin-top:3px}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}.pill.active{background:#e4f0df;color:#477447}.pill.expired{background:#f9e6df;color:#a34d3d}.pill.private{background:#e9e4f2;color:#68518c}.pill.sharing{background:#f5edd8;color:#8a6d2c}.empty{text-align:center;color:var(--muted);padding:35px 10px}
+.modal{position:fixed;inset:0;background:#17251db8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{background:var(--cream);border-radius:20px;padding:23px;width:min(700px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 70px #0003}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:17px}.field label{display:block;font-size:11px;font-weight:700;color:#64745f;margin:0 0 6px}.field.full{grid-column:1/-1}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.music{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.music input[type=file]{display:none}.music-status{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#84907e;font-size:11px;padding:22px}
+@media(max-width:650px){header{padding:27px 5vw 25px}.windmill{right:2%;transform:scale(.75);transform-origin:bottom right;opacity:.55}.stats{gap:8px}.stat{padding:14px 12px}.stat strong{font-size:27px}.stat .label{font-size:10px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{align-items:stretch}.searchwrap{max-width:none}.topline{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><div class="subtitle">✿ your little garden of records</div><div style="font-size:12px;color:#e4ecd9">NAYAU • RECORD KEEPER</div></div>
+  <h1>nayau's rekap</h1>
+  <p class="subtitle">A neat little place to keep every order growing.</p>
+  <div class="windmill" aria-label="Ilustrasi kincir angin"><div class="tower"></div><div class="hub"></div><div class="blades"><i></i><i></i><i></i></div></div>
+</header>
+<main>
+  <section class="stats">
+    <div class="stat"><div class="label">TOTAL DATA</div><strong id="totalCount">0</strong><small>Semua data yang tersimpan</small></div>
+    <div class="stat"><div class="label">DATA AKTIF</div><strong id="activeCount">0</strong><small>Masih dalam masa berlaku</small></div>
+    <div class="stat"><div class="label">SUDAH BERAKHIR</div><strong id="expiredCount">0</strong><small>Melewati tanggal berakhir</small></div>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><h2>Garden playlist</h2><span style="font-size:18px">♫</span></div>
+    <div class="music">
+      <label class="file-label soft" for="musicFile">Pilih lagu dari perangkat</label><input id="musicFile" type="file" accept="audio/*">
+      <button class="primary" id="playBtn" type="button">▶ Putar</button><button class="soft" id="stopBtn" type="button">■ Stop</button>
+      <span class="music-status" id="musicStatus">Belum ada lagu dipilih.</span>
+      <audio id="audio" loop></audio>
+    </div>
+  </section>
+  <div class="toolbar">
+    <div class="searchwrap"><input id="searchInput" type="search" placeholder="Cari buyer, aplikasi, device, nomor..."></div>
+    <button class="primary" id="addBtn">＋ Add login data</button>
+  </div>
+  <section class="panel">
+    <div class="panelhead"><h2>My records</h2><div class="filters">
+      <button class="filter active" data-filter="all">Semua</button><button class="filter" data-filter="active">Aktif</button><button class="filter" data-filter="expired">Berakhir</button>
+    </div></div>
+    <div class="tablewrap"><table><thead><tr><th>BUYER / NO.</th><th>APLIKASI</th><th>PLAN</th><th>DEVICE</th><th>TANGGAL ORDER</th><th>DURASI</th><th>BERAKHIR</th><th>SS LOGIN</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+    <div class="empty" id="emptyState">Belum ada data. Tambahkan order pertamamu.</div>
+  </section>
+  <footer>Made for Nayau's little garden ✿ Data tersimpan di browser perangkat ini.</footer>
+</main>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <div class="panelhead"><h2 id="modalTitle">Add login data</h2><button class="soft tiny" id="closeModal" type="button">✕ Tutup</button></div>
+  <form id="dataForm">
+   <div class="formgrid">
+    <div class="field"><label for="buyer">1. Nomor buyer</label><input id="buyer" required placeholder="Contoh: 08xxxxxxxxxx"></div>
+    <div class="field"><label for="orderDate">2. Tanggal order</label><input id="orderDate" type="date" required></div>
+    <div class="field"><label for="duration">3. Durasi order</label><input id="duration" required placeholder="Contoh: 7 hari / 1 bulan"></div>
+    <div class="field"><label for="plan">4. Plan</label><select id="plan" required><option value="Private">Private</option><option value="Sharing">Sharing</option></select></div>
+    <div class="field"><label for="device">5. Device</label><input id="device" required placeholder="Ketik device..."></div>
+    <div class="field"><label for="seller">6. Nomor penjual</label><input id="seller" required placeholder="Nomor penjual"></div>
+    <div class="field"><label for="appName">7. Nama aplikasi</label><input id="appName" required placeholder="Contoh: Netflix"></div>
+    <div class="field"><label for="endDate">8. Tanggal berakhir</label><input id="endDate" type="date" required></div>
+    <div class="field"><label for="ssLogin">9. SS login</label><select id="ssLogin"><option value="Tidak">Tidak</option><option value="Ya">Ya</option></select></div>
+   </div>
+   <div class="formactions"><button type="button" class="soft" id="cancelBtn">Batal</button><button type="submit" class="primary">Simpan data</button></div>
+  </form>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='nayau_rekap_records_v1';
+let records=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+let editingId=null, currentFilter='all';
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.toISOString().slice(0,10)};
+const isExpired=r=>r.endDate<today();
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(records));render()}
+function render(){
+ const active=records.filter(r=>!isExpired(r)).length, expired=records.length-active;
+ $('totalCount').textContent=records.length;$('activeCount').textContent=active;$('expiredCount').textContent=expired;
+ const q=$('searchInput').value.toLowerCase().trim();
+ const shown=records.filter(r=>(currentFilter==='all'||(currentFilter==='active'?!isExpired(r):isExpired(r)))&&[r.buyer,r.seller,r.appName,r.device,r.plan,r.duration,r.orderDate,r.endDate,r.ssLogin].join(' ').toLowerCase().includes(q));
+ $('recordsBody').innerHTML=shown.map(r=>`<tr>
+ <td><span class="buyer">${escapeHTML(r.buyer)}</span><span class="sub">Seller: ${escapeHTML(r.seller)}</span></td>
+ <td><b>${escapeHTML(r.appName)}</b></td><td><span class="pill ${r.plan.toLowerCase()}">${escapeHTML(r.plan)}</span></td>
+ <td>${escapeHTML(r.device)}</td><td>${escapeHTML(r.orderDate)}</td><td>${escapeHTML(r.duration)}</td>
+ <td>${escapeHTML(r.endDate)}</td><td>${escapeHTML(r.ssLogin)}</td>
+ <td><span class="pill ${isExpired(r)?'expired':'active'}">${isExpired(r)?'Berakhir':'Aktif'}</span></td>
+ <td><button class="soft tiny" data-edit="${r.id}">Edit</button> <button class="danger tiny" data-delete="${r.id}">Hapus</button></td></tr>`).join('');
+ $('emptyState').style.display=shown.length?'none':'block';
+}
+function openModal(record=null){
+ editingId=record?.id??null;$('modalTitle').textContent=record?'Edit login data':'Add login data';
+ $('dataForm').reset();
+ if(record){['buyer','orderDate','duration','plan','device','seller','appName','endDate','ssLogin'].forEach(k=>$(k).value=record[k]||'')}
+ else $('orderDate').value=today();
+ $('modal').classList.add('show');
+}
+function closeModal(){$('modal').classList.remove('show');editingId=null}
+$('addBtn').onclick=()=>openModal();$('closeModal').onclick=closeModal;$('cancelBtn').onclick=closeModal;
+$('dataForm').onsubmit=e=>{
+ e.preventDefault();
+ const data={id:editingId||String(Date.now()),buyer:$('buyer').value.trim(),orderDate:$('orderDate').value,duration:$('duration').value.trim(),plan:$('plan').value,device:$('device').value.trim(),seller:$('seller').value.trim(),appName:$('appName').value.trim(),endDate:$('endDate').value,ssLogin:$('ssLogin').value};
+ if(editingId)records=records.map(r=>r.id===editingId?data:r);else records.unshift(data);
+ save();closeModal();
+};
+$('recordsBody').onclick=e=>{
+ const edit=e.target.dataset.edit,del=e.target.dataset.delete;
+ if(edit){const r=records.find(x=>x.id===edit);if(r)openModal(r)}
+ if(del&&confirm('Hapus data ini?')){records=records.filter(x=>x.id!==del);save()}
+};
+$('searchInput').addEventListener('input',render);
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('musicFile').onchange=e=>{const file=e.target.files[0];if(!file)return;const audio=$('audio');if(audio.dataset.url)URL.revokeObjectURL(audio.dataset.url);const url=URL.createObjectURL(file);audio.dataset.url=url;audio.src=url;$('musicStatus').textContent=file.name};
+$('playBtn').onclick=()=>{if(!$('audio').src){$('musicStatus').textContent='Pilih file lagu dulu.';return}$('audio').play().catch(()=>{$('musicStatus').textContent='Browser tidak dapat memutar file ini.'})};
+$('stopBtn').onclick=()=>{$('audio').pause();$('audio').currentTime=0};
+render();
+</script>
+</body>
+</html>
